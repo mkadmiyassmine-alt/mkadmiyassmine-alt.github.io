@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassmine Mkadmi – Portfolio</title>
+<link rel="artifact-thumbnail" href="poster.jpg">
+<meta name="description" content="Portfolio de Yassmine Mkadmi, étudiante en systèmes embarqués et mobiles : IoT, ESP32, STM32, Flutter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: confiant, technique et chaleureux, une étudiante qui montre ce qu’elle sait construire
+   IDEA: une carte électronique : la page se lit comme un circuit, chaque section est un module relié par des pistes cuivre
+   PICTURE: une carte ESP32 dessinée, ses pistes cuivre reliant capteurs, MQTT, IA et application mobile
+   COLOUR and TYPE: violet profond du CV, lilas, accent cuivre des pistes ; Montserrat 800 + Inter
+   LAYOUT: héros photo + carte, puis modules : à propos, projets, parcours, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5FC,#130C2C);--panel:light-dark(#FFFFFF,#1D1440);--ink:light-dark(#1E1440,#F1ECFF);--soft:light-dark(#4F4868,#C3B9E3);
+--violet:light-dark(#5B2FC2,#B79BFF);--deep:#271A55;--lilac:light-dark(#ECE5FB,#2A1E57);--line:light-dark(#DDD3F3,#33265F);--copper:#D9893F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+a{color:var(--violet)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.brand{font:800 18px Montserrat,sans-serif;color:#fff;text-decoration:none}
+.brand span{color:#B79BFF}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:#E4DCFA;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:#3A2A78;color:#fff;outline:none}
+.hero{background:var(--deep);color:#F4EFFF}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{display:flex;flex-direction:column;gap:20px}
+.me{display:flex;align-items:center;gap:20px}
+.me img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #B79BFF;flex:none;background:#fff}
+.tag{display:inline-block;background:#3A2A78;color:#E4DCFA;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}
+.hero p{margin:0;color:#D3C8F5;font-size:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid #B79BFF;color:#fff;background:transparent;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn.main{background:#B79BFF;color:#1E1440}
+.btn:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.board{width:100%;aspect-ratio:600/440;display:block}
+.board .pulse{stroke-dasharray:10 190;animation:run 3.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-200}}
+@media (prefers-reduced-motion:reduce){.board .pulse{animation:none;display:none}html{scroll-behavior:auto}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.lead{font-size:18px;color:var(--soft);max-width:40em;margin:14px 0 0}
+.skills{display:grid;gap:18px;margin-top:8px}
+.skills b{display:block;font-size:14px;color:var(--violet);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--lilac);color:var(--ink);padding:6px 12px;border-radius:999px;font-size:14.5px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.fact{border:1px solid var(--line);border-radius:16px;padding:16px}
+.fact strong{display:block;font:800 30px Montserrat,sans-serif;color:var(--violet)}
+.fact span{font-size:14px;color:var(--soft)}
+.projects{display:grid;gap:28px;margin-top:32px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.proj .kind{color:var(--violet);font-weight:600;font-size:14px;margin:0 0 6px}
+.proj ul{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.proj li{margin-bottom:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.flow span{background:var(--lilac);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.flow i{color:var(--copper);font-style:normal;font-weight:700}
+.media{border:2px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;padding:20px;text-align:center;color:var(--soft);font-size:15px}
+.media svg{width:64px;height:64px}
+.vid{margin:0;display:flex;flex-direction:column;gap:10px;align-self:center}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#0F0A26;display:block}
+.vid figcaption{font-size:14px;color:var(--soft)}
+.timeline{display:grid;gap:0;margin-top:28px;border-left:3px solid var(--copper);padding-left:26px}
+.step{position:relative;padding:0 0 28px}
+.step::before{content:"";position:absolute;left:-36px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--copper)}
+.step .when{font-weight:600;color:var(--violet);font-size:14px}
+.step p{margin:4px 0 0;color:var(--soft)}
+.langs{display:grid;gap:14px;margin-top:20px}
+.lang{display:grid;grid-template-columns:7em minmax(0,1fr) 9em;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;border-radius:4px;background:var(--lilac);overflow:hidden}
+.bar div{height:100%;background:var(--violet);border-radius:4px}
+.lang em{font-style:normal;color:var(--soft);text-align:right}
+.contact{background:var(--deep);color:#F4EFFF}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.contact p{color:#D3C8F5}
+.cards{display:grid;gap:12px}
+.cc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#33236E;border-radius:14px;padding:14px 18px}
+.cc small{display:block;color:#B79BFF;font-weight:600;font-size:13px}
+.cc b{font-weight:600;overflow-wrap:anywhere}
+.cc a{color:#fff}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #B79BFF;background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--copper)}
+footer{background:#1A1140;color:#B3A6DA;text-align:center;padding:22px 16px;font-size:14px}
+@media(max-width:860px){.hero .wrap,.grid2,.proj,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.lang{grid-template-columns:6em minmax(0,1fr)}.lang em{grid-column:1/-1;text-align:left;margin-top:-8px}.me img{width:104px;height:104px}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale"><div class="wrap">
+<a class="brand" href="#accueil">Yassmine <span>Mkadmi</span></a>
+<div class="links"><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="accueil"><div class="wrap">
+<div class="who">
+<div class="me"><img src="photo.jpg" alt="Photo de Yassmine Mkadmi"><span class="tag">Disponible pour un stage de PFE</span></div>
+<h1>Je relie le matériel, le code et le mobile.</h1>
+<p>Étudiante en Technologies de l’Informatique, spécialité Systèmes Embarqués et Mobiles, à l’ISET Bizerte. Je conçois des objets connectés complets : capteurs, ESP32, intelligence artificielle et applications Flutter.</p>
+<div class="cta"><a class="btn main" href="#projets">Voir mes projets</a><a class="btn" href="#demo">Voir la démo HandTalk</a><a class="btn" href="#contact">Me contacter</a></div>
+</div>
+<svg class="board" viewBox="0 0 600 440" role="img" aria-label="Carte électronique : un ESP32 relié aux capteurs, à MQTT, à l’IA et à l’application mobile">
+<defs><linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A80"/><stop offset="1" stop-color="#2B1D63"/></linearGradient></defs>
+<rect x="18" y="26" width="564" height="396" rx="26" fill="#140C33"/>
+<rect x="14" y="14" width="564" height="396" rx="26" fill="url(#pcb)" stroke="#5A45A8" stroke-width="2"/>
+<g fill="#140C33" stroke="#5A45A8" stroke-width="2"><circle cx="44" cy="44" r="9"/><circle cx="548" cy="44" r="9"/><circle cx="44" cy="380" r="9"/><circle cx="548" cy="380" r="9"/></g>
+<g fill="none" stroke="#D9893F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+<path id="t1" d="M240 180 H170 V110 H130"/><path id="t2" d="M360 180 H430 V110 H470"/>
+<path id="t3" d="M240 260 H170 V320 H130"/><path id="t4" d="M360 260 H430 V320 H470"/>
+</g>
+<g fill="none" stroke="#FFE3C2" stroke-width="5" stroke-linecap="round" class="pulse">
+<path d="M240 180 H170 V110 H130"/><path d="M360 180 H430 V110 H470" style="animation-delay:-.8s"/>
+<path d="M240 260 H170 V320 H130" style="animation-delay:-1.6s"/><path d="M360 260 H430 V320 H470" style="animation-delay:-2.4s"/>
+</g>
+<g fill="#D9893F"><rect x="228" y="150" width="12" height="140" rx="3" opacity=".35"/><rect x="360" y="150" width="12" height="140" rx="3" opacity=".35"/></g>
+<rect x="246" y="148" width="108" height="146" rx="10" fill="#0F0A26" stroke="#B79BFF" stroke-width="2"/>
+<rect x="262" y="166" width="76" height="56" rx="6" fill="#1E1550" stroke="#5A45A8"/>
+<text x="300" y="200" text-anchor="middle" fill="#F1ECFF" font-family="Montserrat,sans-serif" font-weight="800" font-size="17">ESP32</text>
+<g fill="#8C7BC9"><rect x="266" y="238" width="68" height="6" rx="3"/><rect x="266" y="252" width="48" height="6" rx="3"/><rect x="266" y="266" width="58" height="6" rx="3"/></g>
+<g font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#F1ECFF" text-anchor="middle">
+<rect x="40" y="88" width="104" height="44" rx="12" fill="#ECE5FB"/><text x="92" y="115" fill="#1E1440">Capteurs</text>
+<rect x="456" y="88" width="104" height="44" rx="12" fill="#ECE5FB"/><text x="508" y="115" fill="#1E1440">MQTT</text>
+<rect x="40" y="298" width="104" height="44" rx="12" fill="#ECE5FB"/><text x="92" y="325" fill="#1E1440">IA</text>
+<rect x="456" y="298" width="104" height="44" rx="12" fill="#ECE5FB"/><text x="508" y="325" fill="#1E1440">Flutter</text>
+</g>
+<g fill="#D9893F"><circle cx="130" cy="110" r="6"/><circle cx="470" cy="110" r="6"/><circle cx="130" cy="320" r="6"/><circle cx="470" cy="320" r="6"/></g>
+</svg>
+</div></header>
+
+<section class="band" id="apropos"><div class="wrap grid2">
+<div>
+<h2>À propos</h2>
+<p class="lead">Passionnée par l’IoT et l’intelligence artificielle, j’aime construire des systèmes de bout en bout : du capteur qui mesure, au serveur qui analyse, jusqu’à l’application qui pilote. Curieuse et rigoureuse, j’apprends vite et je travaille bien en équipe.</p>
+<div class="facts">
+<div class="fact"><strong>2</strong><span>projets IoT et IA complets</span></div>
+<div class="fact"><strong>1</strong><span>stage en entreprise (Groupe OneTech)</span></div>
+<div class="fact"><strong>4</strong><span>langues parlées</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Compétences</h3>
+<div class="skills" id="skills"></div>
+</div>
+</div></section>
+
+<section class="band" id="projets" style="background:var(--lilac)"><div class="wrap">
+<h2>Projets</h2>
+<p class="lead">Deux projets académiques qui associent électronique, communication IoT, intelligence artificielle et application mobile.</p>
+<div class="projects" id="plist"></div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap grid2">
+<div>
+<h2>Parcours</h2>
+<div class="timeline">
+<div class="step"><div class="when">2024 – aujourd’hui</div><h3>Licence en Technologies de l’Informatique</h3><p>Parcours Systèmes Embarqués et Mobiles · ISET Bizerte</p></div>
+<div class="step"><div class="when">2024</div><h3>Stagiaire – Eleonetech (Groupe OneTech)</h3><p>Prise en main de SQL Server et Power BI Desktop, conception et modélisation d’une base de données, analyse et visualisation des données.</p></div>
+<div class="step"><div class="when">2023</div><h3>Baccalauréat Économie et Gestion</h3><p>Lycée secondaire, Bizerte</p></div>
+</div>
+</div>
+<div class="panel">
+<h3>Langues</h3>
+<div class="langs" id="langs"></div>
+<h3 style="margin-top:28px">Qualités</h3>
+<div class="chips" style="margin-top:12px"><span>Travail en équipe</span><span>Autonomie</span><span>Résolution de problèmes</span><span>Esprit d’analyse</span><span>Apprentissage rapide</span></div>
+</div>
+</div></section>
+
+<section class="contact band" id="contact"><div class="wrap">
+<div>
+<h2>Travaillons ensemble</h2>
+<p style="font-size:18px;margin-top:14px">Je recherche un stage de fin d’études en systèmes embarqués et IoT. N’hésitez pas à me contacter : je réponds rapidement.</p>
+<p id="copied" role="status" style="min-height:1.6em;color:#FFD2A6;font-weight:600"></p>
+</div>
+<div class="cards">
+<div class="cc"><div><small>E-mail</small><b>mkadmiyassmine@gmail.com</b></div><button class="copy" data-v="mkadmiyassmine@gmail.com">Copier</button></div>
+<div class="cc"><div><small>Téléphone</small><b>+216 29 587 572</b></div><button class="copy" data-v="+216 29 587 572">Copier</button></div>
+<div class="cc"><div><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/yassmine-mkadmi-81aa86291/">linkedin.com/in/yassmine-mkadmi-81aa86291</a></b></div></div>
+<div class="cc"><div><small>GitHub</small><b><a href="https://github.com/mkadmiyassmine-alt">github.com/mkadmiyassmine-alt</a></b></div></div>
+<div class="cc"><div><small>Localisation</small><b>Bizerte, Tunisie</b></div></div>
+</div>
+</div></section>
+
+<footer>© 2026 Yassmine Mkadmi · Portfolio Systèmes Embarqués &amp; IoT</footer>
+
+<script>
+{
+const skills=[["Systèmes embarqués & IoT",["ESP32","STM32","Micro:bit","Capteurs"]],["Protocoles",["MQTT","CoAP","WebSocket","HTTP"]],["Développement mobile",["Flutter","Dart"]],["Programmation",["C / C++","Python"]],["Web, API et données",["FastAPI","HTML / CSS","PostgreSQL","SQL Server","Power BI"]],["Outils",["Git / GitHub","Docker","VS Code","STM32CubeIDE","ESP-IDF"]]];
+document.getElementById('skills').innerHTML=skills.map(([t,l])=>`<div><b>${t}</b><div class="chips">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const projects=[
+{name:"HandTalk – Gant intelligent",kind:"IoT · Intelligence artificielle · Mobile",
+ desc:"Un gant équipé de capteurs qui reconnaît les gestes de la main grâce à l’IA, pour contrôler les équipements d’une maison intelligente.",
+ pts:["Gant avec ESP32 et capteur de mouvement MPU6050 : chaque geste déclenche une action","Application Flutter : maison en 3D, contrôle rapide, commande vocale, espace administrateur et utilisateur","Sécurité : détection de présence et d’intrusion par capteurs PIR, mode alarme","Architecture IoT : ESP32, MQTT (Mosquitto), FastAPI, PostgreSQL"],
+ flow:["Gant + MPU6050","ESP32","MQTT","FastAPI + IA","App Flutter"],
+ code:"https://github.com/mkadmiyassmine-alt/gant-intelligent-complet",
+ video:{src:"handtalk.mp4",poster:"poster.jpg",cap:"Démonstration complète de HandTalk (7 min) : application et maquette réelle"}},
+{name:"Smart Classroom – IoT et IA",kind:"IoT · Machine learning · Automatisation",
+ desc:"Une salle de classe intelligente qui suit la présence et le confort, prévoit la température et règle seule l’éclairage et la ventilation.",
+ pts:["Capteurs PIR, BME280, LDR et lecteur RFID-RC522","Prédiction de la température par régression Ridge","Automatisation de l’éclairage et de la ventilation avec un ESP32"],
+ flow:["Capteurs + RFID","ESP32","Modèle Ridge","Éclairage et ventilation"],
+ video:{src:"smartclassroom.mp4",poster:"sc_poster.jpg",cap:"Présentation animée du projet (2 min 20). Illustration du fonctionnement, pas une vidéo de la maquette réelle."}}];
+const icon='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6"/><circle cx="24" cy="28" r="5"/><path d="M8 44l14-12 10 8 8-6 16 12"/></svg>';
+document.getElementById('plist').innerHTML=projects.map(p=>`<article class="proj"${p.name.startsWith('HandTalk')?' id="demo"':''}><div><p class="kind">${p.kind}</p><h3>${p.name}</h3><p class="lead" style="font-size:16.5px">${p.desc}</p><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="flow" aria-label="Architecture">${p.flow.map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div>${p.code?`<p style="margin:16px 0 0"><a href="${p.code}">Voir le code source sur GitHub →</a></p>`:''}</div>${p.video?`<figure class="vid"><video controls preload="metadata" playsinline poster="${p.video.poster}"><source src="${p.video.src}" type="video/mp4">Votre navigateur ne lit pas cette vidéo.</video><figcaption>${p.video.cap}</figcaption></figure>`:`<div class="media">${icon}<span>Photos et vidéo de démonstration du projet à ajouter</span></div>`}</article>`).join('');
+const langs=[["Arabe",100,"Langue maternelle"],["Français",80,"Courant"],["Anglais",55,"Intermédiaire"],["Espagnol",25,"Débutant"]];
+document.getElementById('langs').innerHTML=langs.map(([n,v,l])=>`<div class="lang"><span>${n}</span><div class="bar" role="img" aria-label="${n} : ${l}"><div style="width:${v}%"></div></div><em>${l}</em></div>`).join('');
+const msg=document.getElementById('copied');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.v);msg.textContent='Copié : '+b.dataset.v}catch(e){msg.textContent='Sélectionnez le texte pour le copier.'}
+}));
+}
+</script>
+</body>
+</html>
